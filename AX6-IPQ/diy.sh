@@ -14,10 +14,10 @@ function git_sparse_clone() {
 
 # Add packages
 # EasyTier 组网（稀疏克隆，menuconfig 里自选 easytier / easytier-noweb）
-git_sparse_clone main https://github.com/fightroad/luci-app-easytier easytier easytier-noweb luci-app-easytier version.mk
+#git_sparse_clone main https://github.com/fightroad/luci-app-easytier easytier easytier-noweb luci-app-easytier version.mk
 
 # Socat 端口转发 LuCI（Lienol 版，兼容新版 socat，配置用 luci_socat 不冲突）
-git_sparse_clone main https://github.com/Lienol/openwrt-package luci-app-socat
+#git_sparse_clone main https://github.com/Lienol/openwrt-package luci-app-socat
 
 # PassWall 科学上网（xiaorouji 源，替换 feeds 自带版本）
 rm -rf feeds/packages/net/{xray-core,v2ray-geoip,v2ray-geodata,v2ray-geosite,v2ray-geosite-ir,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls}
@@ -28,25 +28,25 @@ git clone --depth 1 https://github.com/xiaorouji/openwrt-package package/openwrt
 
 # frp：用官方预编译包替换 Imm 源码编译（避免 node/host 编 WebUI 失败）
 # 保留 feeds 里 Imm 的 files/（init、uci），LuCI 仍用官方 luci-app-frpc
-DIY_DIR="$(cd "$(dirname "$0")" && pwd)"
-FRP_SRC_MK="$DIY_DIR/frp/Makefile"
-FRP_DST_DIR="feeds/packages/net/frp"
-if [ ! -f "$FRP_SRC_MK" ]; then
-  echo "ERROR: missing $FRP_SRC_MK" >&2
-  exit 1
-fi
-if [ ! -d "$FRP_DST_DIR" ]; then
-  echo "ERROR: missing $FRP_DST_DIR (run feeds install first)" >&2
-  exit 1
-fi
-cp -f "$FRP_SRC_MK" "$FRP_DST_DIR/Makefile"
-echo "frp: using official prebuilt binary Makefile ($(grep '^PKG_VERSION:=' "$FRP_DST_DIR/Makefile"))"
+#DIY_DIR="$(cd "$(dirname "$0")" && pwd)"
+#FRP_SRC_MK="$DIY_DIR/frp/Makefile"
+#FRP_DST_DIR="feeds/packages/net/frp"
+#if [ ! -f "$FRP_SRC_MK" ]; then
+#  echo "ERROR: missing $FRP_SRC_MK" >&2
+#  exit 1
+#fi
+#if [ ! -d "$FRP_DST_DIR" ]; then
+#  echo "ERROR: missing $FRP_DST_DIR (run feeds install first)" >&2
+#  exit 1
+#fi
+#cp -f "$FRP_SRC_MK" "$FRP_DST_DIR/Makefile"
+#echo "frp: using official prebuilt binary Makefile ($(grep '^PKG_VERSION:=' "$FRP_DST_DIR/Makefile"))"
 
 # frpc：LuCI 启用开关 + 默认关闭（避免未配置时连 127.0.0.1:7000 反复重启）
-chmod +x "$DIY_DIR/frp/patch_enable.sh"
-"$DIY_DIR/frp/patch_enable.sh" \
-  "feeds/packages/net/frp/files" \
-  "feeds/luci/applications/luci-app-frpc/htdocs/luci-static/resources/view/frpc.js"
+#chmod +x "$DIY_DIR/frp/patch_enable.sh"
+#"$DIY_DIR/frp/patch_enable.sh" \
+#  "feeds/packages/net/frp/files" \
+#  "feeds/luci/applications/luci-app-frpc/htdocs/luci-static/resources/view/frpc.js"
 #git clone --depth 1 https://github.com/jerrykuku/luci-theme-argon package/luci-theme-argon
 #git clone --depth 1 https://github.com/jerrykuku/luci-app-argon-config package/luci-app-argon-config
 #git clone --depth 1 https://github.com/sirpdboy/luci-app-ddns-go package/ddnsgo

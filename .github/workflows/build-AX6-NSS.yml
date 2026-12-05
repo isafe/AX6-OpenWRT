@@ -177,15 +177,17 @@ jobs:
           > 首次使用建议 **清空配置全新刷写**（stock 大分区机型）。
 
           ### 预装插件
-          - PassWall（Xray + Sing-box）
-          - DDNS-Go
-          - Socat
+          - PassWall（Xray + Sing-Box）
+          - HomeProxy（Sing-Box，勿与 PassWall 同时开启）
+          - SmartDNS
+          - WireGuard / ZeroTier / Tailscale
           - UPnP
-          - KMS
-          - EasyTier
-          - ZeroTier
-          - WireGuard
-          - frpc
+          - 网络唤醒（WOL）
+          - 带宽统计（nlbwmon）
+          - 802.11r 无线漫游（usteer）
+          - 网页终端（ttyd）
+          - Argon 主题及主题配置
+          - 计划重启 / 释放内存
 
           ### 固件文件
           | 后缀 | 用途 |
