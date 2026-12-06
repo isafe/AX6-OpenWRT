@@ -82,6 +82,16 @@ jobs:
         
     - name: Checkout
       uses: actions/checkout@main
+   
+    - name: Clean disk space
+      run: |
+        set -eux
+        sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache
+        sudo rm -rf /usr/local/lib/android /opt/az
+        sudo apt-get clean
+        sudo rm -rf /var/lib/apt/lists/*
+        df -h
+
       
     - name: Initialize environment
       env:
