@@ -13,17 +13,15 @@ LuCI ---> Collections ---> luci-light                    # 精简 LuCI 集合
 LuCI ---> Collections ---> luci-ssl-openssl              # LuCI HTTPS（OpenSSL）
 
 ## Applications（已安装）
-LuCI ---> Applications ---> luci-app-argon-config        # Argon 主题配置页
 LuCI ---> Applications ---> luci-app-autoreboot          # 计划重启
 LuCI ---> Applications ---> luci-app-firewall            # 防火墙（firewall4 / nftables）
-LuCI ---> Applications ---> luci-app-homeproxy           # HomeProxy（Sing-box 客户端；勿与 PassWall 同时开启）
+LuCI ---> Applications ---> luci-app-homeproxy           # HomeProxy（Sing-box 客户端，本固件唯一代理前端）
+LuCI ---> Applications ---> luci-app-maofan              # MaoFan 家庭网络仪表盘（配套 maofan-data / maofan-stun）
 LuCI ---> Applications ---> luci-app-nlbwmon             # 带宽流量统计
 LuCI ---> Applications ---> luci-app-package-manager     # 软件包管理（opkg）
-LuCI ---> Applications ---> luci-app-passwall            # Passwall 代理（勿与 HomeProxy 同时开启）
 LuCI ---> Applications ---> luci-app-ramfree             # 释放内存
 LuCI ---> Applications ---> luci-app-smartdns            # SmartDNS（未勾选独立 smartdns-ui）
 LuCI ---> Applications ---> luci-app-tailscale-community # Tailscale 异地组网
-LuCI ---> Applications ---> luci-app-ttyd                # 网页终端（ttyd）
 LuCI ---> Applications ---> luci-app-uhttpd              # uHTTPd Web 服务器
 LuCI ---> Applications ---> luci-app-upnp                # UPnP 端口转发（miniupnpd-nftables）
 LuCI ---> Applications ---> luci-app-usteer              # 802.11r 无线漫游（usteer）
@@ -35,16 +33,8 @@ LuCI ---> Protocols ---> luci-proto-ipv6                 # IPv6 协议支持
 LuCI ---> Protocols ---> luci-proto-ppp                  # PPPoE 等
 LuCI ---> Protocols ---> luci-proto-wireguard            # WireGuard（网络 → 接口添加；无单独应用菜单）
 
-## Passwall 子选项（本固件已选）
-LuCI ---> Applications ---> luci-app-passwall
-    luci-app-passwall ---> Include Haproxy                 # 负载均衡
-    luci-app-passwall ---> Include Sing-Box                # Sing-box 核心
-    luci-app-passwall ---> Include V2ray Geoview           # Geo 规则查看
-    luci-app-passwall ---> Include V2ray Geodata           # GeoIP / GeoSite 数据（已编入固件）
-    luci-app-passwall ---> Include Xray                    # Xray 核心
-
 ## Themes（主题）
-LuCI ---> Themes ---> luci-theme-argon                   # Argon 主题
+LuCI ---> Themes ---> luci-theme-maofan                  # MaoFan 主题（默认主题，来源 huladabang/luci-theme-maofan）
 LuCI ---> Themes ---> luci-theme-bootstrap                 # Bootstrap 默认主题
 
 ## 相关系统包（非 LuCI，但配套启用）
@@ -56,7 +46,9 @@ Network ---> smartdns                                    # SmartDNS 后端
 Network ---> etherwake                                   # 网络唤醒后端（配合 luci-app-wol）
 Network ---> nlbwmon                                     # 带宽统计后端
 Network ---> usteer                                      # 802.11r 无线漫游后端
-Utilities ---> ttyd                                      # 网页终端后端
+Network ---> sing-box                                    # Sing-Box 核心（配合 luci-app-homeproxy）
+LuCI ---> maofan-data                                    # MaoFan 后台采集器
+Network ---> maofan-stun                                 # MaoFan STUN NAT 探测工具
 
 
 # =============================================================================
@@ -66,6 +58,7 @@ Utilities ---> ttyd                                      # 网页终端后端
 # 已编入固件的见「第一节」，此处不再重复。
 
 ## 代理 / 科学上网
+LuCI ---> Applications ---> luci-app-passwall            # PassWall（如需新版可取消 diy.sh 中 xiaorouji 源注释，勿与 HomeProxy 同时开启）
 LuCI ---> Applications ---> luci-app-openclash           # OpenClash（本固件未编入）
 LuCI ---> Applications ---> luci-app-v2raya              # v2rayA
 LuCI ---> Applications ---> luci-app-gost                # Gost 代理
@@ -187,6 +180,7 @@ LuCI ---> Applications ---> luci-app-fancontrol          # 风扇控制
 LuCI ---> Applications ---> luci-app-hd-idle             # 硬盘休眠
 LuCI ---> Applications ---> luci-app-chrony              # NTP 时间同步（Chrony）
 LuCI ---> Applications ---> luci-app-commands            # 自定义 Shell 命令
+LuCI ---> Applications ---> luci-app-ttyd                # 网页终端
 LuCI ---> Applications ---> luci-app-vlmcsd              # KMS 激活服务
 
 ## 无线 / 漫游
@@ -200,6 +194,8 @@ LuCI ---> Applications ---> luci-app-timewol             # 定时 WOL
 LuCI ---> Applications ---> luci-app-acme                # ACME 自动申请证书（Let's Encrypt）
 
 ## 主题 / 界面
+LuCI ---> Applications ---> luci-app-argon-config        # Argon 主题配置页
+LuCI ---> Themes ---> luci-theme-argon                   # Argon 主题
 LuCI ---> Themes ---> luci-theme-material                # Material 主题
 LuCI ---> Themes ---> luci-theme-openwrt-2020            # OpenWrt 2020 主题
 
@@ -288,9 +284,9 @@ LuCI ---> Applications ---> luci-app-openvpn-server      # Imm 自带版易用�
 #    本固件面向 redmi_ax6-stock + NSS，防火墙中不要额外开启硬件/软件流量分载（flowoffload、sfe 等）。
 
 # 2. 代理插件
-#    本固件同时编入 Passwall（Xray + Sing-Box + Geoview + Geodata，xiaorouji 源编译）与 HomeProxy（Sing-Box）。
-#    两者共用 sing-box（已开启 SING_BOX_BUILD_CLASH_API）可切换使用，但运行时切勿同时开启，以免规则与 DNS 冲突。
-#    未编入 OpenClash；若自行勾选编译，也不要与 Passwall/HomeProxy 同时运行。
+#    本固件仅编入 HomeProxy（使用 ImmortalWrt 官方 feeds 的 sing-box，已开启 SING_BOX_BUILD_CLASH_API）。
+#    diy.sh 中 xiaorouji PassWall 源替换已注释，避免覆盖 feeds 的 sing-box。
+#    未编入 PassWall 与 OpenClash；若自行勾选多个代理前端，切勿同时运行。
 
 # 3. frpc（当前未编入）
 #    diy.sh 中原用于替换官方 frp Release 预编译二进制及 patch_enable.sh 的逻辑已注释，AX6-IPQ/frp/ 目录保留备用。
