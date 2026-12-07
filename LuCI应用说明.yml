@@ -17,7 +17,6 @@ LuCI ---> Applications ---> luci-app-autoreboot          # 计划重启
 LuCI ---> Applications ---> luci-app-firewall            # 防火墙（firewall4 / nftables）
 LuCI ---> Applications ---> luci-app-homeproxy           # HomeProxy（Sing-box 客户端，本固件唯一代理前端）
 LuCI ---> Applications ---> luci-app-maofan              # MaoFan 家庭网络仪表盘（配套 maofan-data / maofan-stun）
-LuCI ---> Applications ---> luci-app-nlbwmon             # 带宽流量统计
 LuCI ---> Applications ---> luci-app-package-manager     # 软件包管理（opkg）
 LuCI ---> Applications ---> luci-app-ramfree             # 释放内存
 LuCI ---> Applications ---> luci-app-smartdns            # SmartDNS（未勾选独立 smartdns-ui）
@@ -44,7 +43,6 @@ Network ---> VPN ---> wireguard-tools                    # WireGuard 用户态�
 Network ---> tailscale                                   # Tailscale 组网后端
 Network ---> smartdns                                    # SmartDNS 后端
 Network ---> etherwake                                   # 网络唤醒后端（配合 luci-app-wol）
-Network ---> nlbwmon                                     # 带宽统计后端
 Network ---> usteer                                      # 802.11r 无线漫游后端
 Network ---> sing-box                                    # Sing-Box 核心（配合 luci-app-homeproxy）
 LuCI ---> maofan-data                                    # MaoFan 后台采集器
@@ -162,6 +160,7 @@ LuCI ---> Applications ---> luci-app-acl                # 访问控制列表
 LuCI ---> Applications ---> luci-app-bcp38               # BCP38 入口过滤
 LuCI ---> Applications ---> luci-app-fwknopd             # 端口敲门
 LuCI ---> Applications ---> luci-app-crowdsec-firewall-bouncer  # CrowdSec 防火墙
+LuCI ---> Applications ---> luci-app-nlbwmon             # 带宽流量统计（NSS ecm 默认单事件回调下无数据，本固件未编入）
 LuCI ---> Applications ---> luci-app-vnstat2             # vnStat 流量图表
 LuCI ---> Applications ---> luci-app-netdata             # Netdata 实时监控
 LuCI ---> Applications ---> luci-app-statistics          # 系统统计图表

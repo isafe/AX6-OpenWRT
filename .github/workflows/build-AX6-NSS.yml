@@ -192,7 +192,6 @@ jobs:
           - WireGuard / ZeroTier / Tailscale
           - UPnP
           - 网络唤醒（WOL）
-          - 带宽统计（nlbwmon）
           - 802.11r 无线漫游（usteer）
           - MaoFan 主题与家庭网络仪表盘（默认主题）
           - 计划重启 / 释放内存
