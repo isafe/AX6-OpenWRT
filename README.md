@@ -48,5 +48,4 @@
 关闭签名校验有安全风险；不要用在线源安装 kmod，PassWall 等已编入固件的包勿用 opkg 覆盖升级。
 
 
-![image](https://github.com/user-attachments/assets/89a32e90-f5e1-4f46-9d54-9ba8c6e85f9e)
-![微信截图_20241116071804](https://github.com/user-attachments/assets/502012e5-83d0-4e4b-be8b-a53c1edd0f8b)
+![image](screenshots/Snipaste_2026-12-08_14-51-19.png)
